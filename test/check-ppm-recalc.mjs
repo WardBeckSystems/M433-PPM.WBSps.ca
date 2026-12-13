@@ -1,0 +1,44 @@
+/*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
+/**
+ * Checks that calculateCoefficients keeps the selected PPM standard (PPM#1).
+ *
+ * Why: computeDefaultPpmCoefficients set a 10 ms attack and the Type I or Type II release only, so a VU style or
+ * VU ballistics change put Nordic and fast peak back to Type II. This check selects each preset, computes the
+ * coefficients again at a new sample rate, and checks the attack, the release and the type sent to the WASM.
+ * Run: node PPM.WBSps.ca/test/check-ppm-recalc.mjs (from the XTM; module-test.mjs runs it).
+ */
+import { build } from 'rolldown';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const web = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'ballistics');
+const out = await build({ input: join(web, 'ppm.ts'), write: false, output: { format: 'esm' }, logLevel: 'silent' });
+const P = await import(`data:text/javascript;base64,${Buffer.from(out.output[0].code).toString('base64')}`);
+
+// The preset key → attack (s), the time for −20 dB (s), and the WASM type number.
+const want = {
+  type1: [0.010, 1.5, 1],
+  type2: [0.010, 20 * 2.8 / 24, 2],
+  scale2: [0.010, 20 * 2.8 / 24, 2],
+  scale3: [0.010, 20 * 2.8 / 24, 2],
+  nordic: [0.005, 2.0, 3],
+  fast_peak: [0.001, 1.0, 4]
+};
+const bad = [];
+for (const [key, [attack, fall20, num]] of Object.entries(want)) {
+  const sent = [];
+  const engine = { ctx: { sampleRate: 48000 }, wasmDsp: { ready: true, setPpmType: (t) => sent.push(t) } };
+  P.setPpmType(engine, key);
+  const fs = 44100;
+  P.computeDefaultPpmCoefficients(engine, fs);
+  const tau = fall20 / Math.LN10;
+  const near = (a, b) => Math.abs(a - b) < 1e-12;
+  if (engine.ppmBallisticPreset !== key) bad.push(`${key}: preset is ${engine.ppmBallisticPreset}`);
+  if (engine.ppmType !== num) bad.push(`${key}: ppmType ${engine.ppmType}, not ${num}`);
+  if (engine.ppmAttack !== attack) bad.push(`${key}: attack ${engine.ppmAttack}, not ${attack}`);
+  if (!near(engine.ppmAttCoeff, 1 - Math.exp(-1 / (attack * fs)))) bad.push(`${key}: attack coefficient`);
+  if (!near(engine.ppmDecCoeff, Math.exp(-1 / (tau * fs)))) bad.push(`${key}: release coefficient`);
+  if (sent.at(-1) !== num) bad.push(`${key}: WASM type ${sent.at(-1)}, not ${num}`);
+}
+if (bad.length) { console.error(`FAILED: ${bad.join('; ')}`); process.exit(1); }
+console.log(`PPM standards keep their ballistics after calculateCoefficients: ${Object.keys(want).join(', ')}`);

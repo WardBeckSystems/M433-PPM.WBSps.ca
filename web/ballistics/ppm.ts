@@ -11,39 +11,39 @@ import type { XtmAudioEngine } from '../../../src/audio/audio-engine';
 import type { PpmStateChannel } from '../../../src/audio/engine/types';
 import {
   PPM_REF_OFFSET_DB,
-  PPM_TYPE1_DIN,
   PPM_TYPE2_BBC,
   findPpmStandard,
+  type PpmStandard,
   type PpmTypeInput
 } from './ppm-standards';
 
-/** Sets the PPM coefficients for calculateCoefficients: 10 ms attack and the Type I or Type II release, and sends the type to the WASM. Why: a sample rate change. */
-export function computeDefaultPpmCoefficients(engine: XtmAudioEngine, fs: number): void {
-  engine.ppmAttack = 0.010;
-  engine.ppmAttCoeff = 1.0 - Math.exp(-1.0 / (engine.ppmAttack * fs));
-  const tauDecay = (engine.ppmType === 1) ? PPM_TYPE1_DIN.tauDecay : PPM_TYPE2_BBC.tauDecay;
-  engine.ppmDecCoeff = Math.exp(-1.0 / (tauDecay * fs));
-  if (engine.wasmDsp.ready) {
-    engine.wasmDsp.setPpmType(engine.ppmType);
+/**
+ * Sets the JS coefficients and the WASM type of one standard.
+ * Why: calculateCoefficients and the PPM BALLISTICS selector use the same code, so a sample rate change or a VU
+ * change keeps Nordic and fast peak (PPM#1).
+ */
+function applyStandard(engine: XtmAudioEngine, std: PpmStandard, fs: number): void {
+  engine.ppmType = std.num;
+  engine.ppmAttack = std.attack;
+  engine.ppmAttCoeff = 1.0 - Math.exp(-1.0 / (std.attack * fs));
+  engine.ppmDecCoeff = Math.exp(-1.0 / (std.tauDecay * fs));
+  if (engine.wasmDsp && engine.wasmDsp.ready) {
+    engine.wasmDsp.setPpmType(std.num);
   }
+}
+
+/** Sets the PPM coefficients of the selected preset again for calculateCoefficients. Why: a sample rate change, a VU style or a VU ballistics change. */
+export function computeDefaultPpmCoefficients(engine: XtmAudioEngine, fs: number): void {
+  const std = findPpmStandard(engine.ppmBallisticPreset as PpmTypeInput) ?? PPM_TYPE2_BBC;
+  applyStandard(engine, std, fs);
 }
 
 /** Sets the PPM ballistics of a standard (see ppm-standards.ts for the four standards) in the JS and in the WASM. Why: the PPM BALLISTICS selector. */
 export function setPpmType(engine: XtmAudioEngine, type: PpmTypeInput): void {
-  const std = findPpmStandard(type);
-  if (std) engine.ppmBallisticPreset = std.key;
-  const params = std || PPM_TYPE2_BBC;
-  const tNum = params.num;
-
-  engine.ppmType = (tNum === 1 ? 1 : 2);
+  const std = findPpmStandard(type) ?? PPM_TYPE2_BBC;
+  engine.ppmBallisticPreset = std.key;
   const fs = engine.ctx ? engine.ctx.sampleRate : 48000;
-
-  engine.ppmAttack = params.attack;
-  engine.ppmAttCoeff = 1.0 - Math.exp(-1.0 / (params.attack * fs));
-  engine.ppmDecCoeff = Math.exp(-1.0 / (params.tauDecay * fs));
-  if (engine.wasmDsp && engine.wasmDsp.ready) {
-    engine.wasmDsp.setPpmType(tNum);
-  }
+  applyStandard(engine, std, fs);
 }
 
 /** Moves the quasi-peak envelope by one rectified sample: integrate up, decay down. */
