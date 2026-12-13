@@ -1,7 +1,10 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * PPM peak ballistics (IEC 60268-10 quasi-peak): coefficient setup, per-sample
- * envelope follower and scale conversion.
+ * The PPM peak ballistics in JavaScript (IEC 60268-10 quasi-peak): the coefficients, the envelope follower for each
+ * sample, and the conversion to the scale.
+ *
+ * Why: the PPM when the WASM is not loaded, and the setting that changes the standard in the JS and in the WASM.
+ * Used by: the XTM's src/audio/audio-engine.ts, src/audio/engine/coefficients.ts and js-levels.ts.
  */
 
 import type { XtmAudioEngine } from '../../../src/audio/audio-engine';
@@ -14,9 +17,7 @@ import {
   type PpmTypeInput
 } from './ppm-standards';
 
-/**
- * PPM coefficients used by calculateCoefficients (10ms attack, Type I or Type II release)
- */
+/** Sets the PPM coefficients for calculateCoefficients: 10 ms attack and the Type I or Type II release, and sends the type to the WASM. Why: a sample rate change. */
 export function computeDefaultPpmCoefficients(engine: XtmAudioEngine, fs: number): void {
   engine.ppmAttack = 0.010;
   engine.ppmAttCoeff = 1.0 - Math.exp(-1.0 / (engine.ppmAttack * fs));
@@ -27,9 +28,7 @@ export function computeDefaultPpmCoefficients(engine: XtmAudioEngine, fs: number
   }
 }
 
-/**
- * Set PPM Ballistics (see ppm-standards.ts for the four supported standards).
- */
+/** Sets the PPM ballistics of a standard (see ppm-standards.ts for the four standards) in the JS and in the WASM. Why: the PPM BALLISTICS selector. */
 export function setPpmType(engine: XtmAudioEngine, type: PpmTypeInput): void {
   const std = findPpmStandard(type);
   if (std) engine.ppmBallisticPreset = std.key;
@@ -47,7 +46,7 @@ export function setPpmType(engine: XtmAudioEngine, type: PpmTypeInput): void {
   }
 }
 
-/** Advance the quasi-peak envelope by one rectified sample. */
+/** Moves the quasi-peak envelope by one rectified sample: integrate up, decay down. */
 export function ppmStep(engine: XtmAudioEngine, st: PpmStateChannel, r: number): void {
   if (r > st.env) {
     st.env += (r - st.env) * engine.ppmAttCoeff;
@@ -56,12 +55,12 @@ export function ppmStep(engine: XtmAudioEngine, st: PpmStateChannel, r: number):
   }
 }
 
-/** Envelope to calibrated PPM dB (0 dB PPM = -18 dBFS) plus SENS trim. */
+/** Gives the calibrated PPM dB of an envelope (0 dB PPM = −18 dBFS) plus the SENS trim; −Infinity for silence. */
 export function ppmEnvToDb(env: number, trim: number): number {
   return env > 1e-6 ? 20 * Math.log10(env) + PPM_REF_OFFSET_DB + trim : -Infinity;
 }
 
-/** PPM dB to the normalised -12..+12 scale fraction. */
+/** Gives the scale fraction of a PPM dB (−12 … +12 → 0 … 1, with a compressed tail below). Why: the needle position. */
 export function ppmDbToFrac(ppmDb: number): number {
   return ppmDb >= -12 ? (ppmDb + 12) / 24 : -0.12 * (1 - Math.pow(10, (ppmDb + 12) / 20));
 }

@@ -1,13 +1,16 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * McCurdy ATS-100 PGM PPM face (McCurdy skin only, class mc-only):
- * outer dB-from-tone scale, inner dBu scale (TONE = +8), yellow +8 .. +12 band.
+ * The PGM PPM face of the McCurdy ATS-100 (McCurdy skin only, class mc-only): the outer scale in dB from the tone, the
+ * inner scale in dBu (TONE = +8), a yellow +8 … +12 band.
+ *
+ * Why: the McCurdy console has its own PPM face. Used by: faces/index.ts.
  */
 import type { FaceCtx } from '../../../src/views/xtm/faces/face-types';
 import { R } from '../../../src/views/xtm/layout/wbs-layout';
 import { ppmAngle } from '../../../src/views/xtm/lib/scale-math';
 import { tickLine } from '../../../src/views/xtm/lib/svg';
 
+/** Gives the SVG of the McCurdy PGM face. */
 export function renderMcCurdyPgmFace(ctx: FaceCtx): string {
   const { P, arc, ink } = ctx;
   const isFisam = ctx.isFisam ?? ctx.isSifam ?? false;
