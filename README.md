@@ -1,9 +1,9 @@
-# PPM.WBSps.ca
+# M433-PPM.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M433 Peak Program Meter** | SHORT PEAKS OF LEFT AND RIGHT | [#loudness](https://xtm.wbsps.ca/#loudness) | [M433](https://github.com/WardBeckSystems/MODULES.METER.M433-Peak-Program-Meter) | [assembly](https://github.com/WardBeckSystems/PPM.WBSps.ca/tree/main/assembly) |
+| **M433 Peak Program Meter** | SHORT PEAKS OF LEFT AND RIGHT | [#loudness](https://xtm.wbsps.ca/#loudness) | [M433](https://github.com/WardBeckSystems/MODULES.METER.M433-Peak-Program-Meter) | [assembly](https://github.com/WardBeckSystems/M433-PPM.WBSps.ca/tree/main/assembly) |
 <!-- /made:top -->
 
 The **PPM** of the Ward-Beck XTM (the dark needle meters, after the Ward-Beck **M433** Peak Program Meter) shows short peaks that a VU is too slow to show. It holds the quasi-peak programme meter ballistics, one file per standard in `assembly/standards/`: Type I (DIN 45406), Type II (BBC, BS 4297), Nordic N9 and a fast digital quasi-peak; attack integration, decay and the envelope to dB.
