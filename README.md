@@ -25,8 +25,8 @@ The **PPM** of the Ward-Beck XTM (the dark needle meters, after the Ward-Beck **
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
-1. PICK an input on the console.
-2. PICK a standard in the PPM settings.
+1. PUSH input key 1 to 4.
+2. PICK a scale at SCALE on the M5216.
 3. SET speech or music to play.
 4. WATCH the needle jump up and fall slowly.
 <!-- /made:use -->
