@@ -1,8 +1,35 @@
 # PPM.WBSps.ca
 
+<!-- made:top -->
+| Module | What it does | Live module | Archive document | Core code |
+|---|---|---|---|---|
+| **M433 Peak Program Meter** | SHORT PEAKS OF LEFT AND RIGHT | [#loudness](https://xtm.wbsps.ca/#loudness) | [M433](https://github.com/WardBeckSystems/MODULES.METER.M433-Peak-Program-Meter) | [assembly](https://github.com/WardBeckSystems/PPM.WBSps.ca/tree/main/assembly) |
+<!-- /made:top -->
+
 The **PPM** of the Ward-Beck XTM (the dark needle meters, after the Ward-Beck **M433** Peak Program Meter) shows short peaks that a VU is too slow to show. It holds the quasi-peak programme meter ballistics, one file per standard in `assembly/standards/`: Type I (DIN 45406), Type II (BBC, BS 4297), Nordic N9 and a fast digital quasi-peak; attack integration, decay and the envelope to dB.
 
+## Front
+
+<!-- made:front -->
+<img src="docs/front.png" alt="The front of the M433 Peak Program Meter" width="560">
+<!-- /made:front -->
+
+## In its bucket
+
+<!-- made:bucket -->
+<img src="docs/bucket.png" alt="The meters of the XTM, above its buckets" width="100%">
+<!-- /made:bucket -->
+
 ## How to use
+
+<!-- made:use -->
+Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
+
+1. PICK an input on the console.
+2. PICK a standard in the PPM settings.
+3. SET speech or music to play.
+4. WATCH the needle jump up and fall slowly.
+<!-- /made:use -->
 
 The steps are in [module.json](module.json). The PPM has no module of its own: it is the dark
 meters at the top of the XTM. The standard is in SETTINGS → METERS → PPM:
@@ -16,9 +43,110 @@ meters at the top of the XTM. The standard is in SETTINGS → METERS → PPM:
 
 0 dB on the PPM is −18 dBFS before the Peak Sensitivity Trim.
 
+## Ins and outs
+
+<!-- made:io -->
+In: audio; out: nothing.
+
+It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of its own.
+<!-- /made:io -->
+
 ## API
 
 The PPM uses no Tap API. The XTM's audio engine and meter shell import it (see the Files table).
+
+## Hooks and handles
+
+<!-- made:hooks -->
+### Face
+
+<details>
+<summary>25 exports</summary>
+
+| Export | File | What it is |
+|---|---|---|
+| `const PPM_TYPE1_DIN` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | Type I, DIN 45406. |
+| `const PPM_TYPE2_BBC` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | Type II, BBC BS 4297. |
+| `const PPM_SCALE2` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | M433/M434 Scale 2 (the Type II ballistics). |
+| `const PPM_SCALE3` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | M433/M434 Scale 3 (the Type II ballistics). |
+| `const PPM_NORDIC` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | Nordic N9. |
+| `const PPM_FAST_PEAK` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | The fast digital quasi-peak. |
+| `const PPM_STANDARDS` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | All the standards, in the selector's order. |
+| `findPpmStandard(type)` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | Gives the standard of a type number or key, or null when it is not known. |
+| `const PPM_REF_OFFSET_DB` | [web/ballistics/ppm-standards.ts](web/ballistics/ppm-standards.ts) | The reference alignment offset: 0 dB PPM = −18 dBFS. |
+| `computeDefaultPpmCoefficients(engine, fs)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Sets the PPM coefficients of the selected preset again for calculateCoefficients. |
+| `setPpmType(engine, type)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Sets the PPM ballistics of a standard (see ppm-standards.ts for the four standards) in the JS and in the WASM. |
+| `ppmStep(engine, st, r)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Moves the quasi-peak envelope by one rectified sample: integrate up, decay down. |
+| `ppmEnvToDb(env, trim)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Gives the calibrated PPM dB of an envelope (0 dB PPM = −18 dBFS) plus the SENS trim; −Infinity for silence. |
+| `ppmDbToFrac(ppmDb)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Gives the scale fraction of a PPM dB (−12 … +12 → 0 … 1, with a compressed tail below). |
+| `renderAltPpmFace(f, P, arc, ink, isFisam)` | [web/faces/alt-face.ts](web/faces/alt-face.ts) | Gives the SVG of a classic face: the red band, the ticks, the numerals and the caption. |
+| `const DIN_TYPE1_FACE` | [web/faces/din-type1.ts](web/faces/din-type1.ts) | The engraving table of the DIN face. |
+| `const FAST_PEAK_FACE` | [web/faces/fast-peak.ts](web/faces/fast-peak.ts) | The engraving table of the fast peak face. |
+| `altPpmFace(ppmStandard)` | [web/faces/index.ts](web/faces/index.ts) | Gives the classic face table of a standard that is not type2 (Nordic when it is not known). |
+| `renderPpmFace(ctx, ppmStandard, isBlackPpm)` | [web/faces/index.ts](web/faces/index.ts) | Gives the full PPM engraving: the base arc, the WBS face of the standard, and the McCurdy PGM face. |
+| `renderMcCurdyPgmFace(ctx)` | [web/faces/mccurdy-pgm.ts](web/faces/mccurdy-pgm.ts) | Gives the SVG of the McCurdy PGM face. |
+| `const NORDIC_FACE` | [web/faces/nordic.ts](web/faces/nordic.ts) | The engraving table of the Nordic face. |
+| `renderWbsScale2Face(ctx, isBlackPpm)` | [web/faces/wbs-type2.ts](web/faces/wbs-type2.ts) | Gives the SVG of Fig. |
+| `renderWbsScale3Face(ctx)` | [web/faces/wbs-type2.ts](web/faces/wbs-type2.ts) | Gives the SVG of Fig. |
+| `renderWbsType2Face(ctx, isBlackPpm)` | [web/faces/wbs-type2.ts](web/faces/wbs-type2.ts) | Gives the SVG of the default WBS PPM face (Scale 2). |
+| `initPpmStandard(ctx, refs)` | [web/settings/ppm-standard.ts](web/settings/ppm-standard.ts) | Sets the selector from the stored preset and connects its change. |
+
+</details>
+<!-- /made:hooks -->
+
+## Build with it
+
+<!-- made:build -->
+The example [docs/example.ts](docs/example.ts):
+
+```ts
+// A tone that stops: the Type II meter falls 24 dB in 2.8 s.
+import { setPpmType, ppmStep, ppmEnvToDb } from '../web/ballistics/ppm';
+
+const fs = 48000, engine: any = { ctx: { sampleRate: fs } };
+setPpmType(engine, 'type2');
+const st: any = { env: 1 };
+const before = ppmEnvToDb(st.env, 0);
+for (let i = 0; i < 2.8 * fs; i++) ppmStep(engine, st, 0); // 2.8 s of silence
+console.log((ppmEnvToDb(st.env, 0) - before).toFixed(1)); // -24.0
+```
+
+Build and test:
+
+```sh
+# the face, in the XTM
+git clone --recurse-submodules https://github.com/WardBeckSystems/XTM.WBSps.ca && cd XTM.WBSps.ca
+npm install && npx vite
+```
+<!-- /made:build -->
+
+Build it with any TypeScript bundler, in the folder that holds this repo and the XTM's `src/`.
+
+## Reuse it
+
+<!-- made:reuse -->
+- **As a face**: the XTM mounts this repo as `PPM.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
+
+  ```ts
+  import { initPpmStandard } from '../PPM.WBSps.ca/web/settings/ppm-standard';
+  ```
+- **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
+<!-- /made:reuse -->
+
+- **The ballistics:** `web/ballistics/` (JavaScript) or `assembly/` (AssemblyScript, one file for each standard).
+- **A face:** each file in `web/faces/` draws one scale as SVG about a pivot; it needs the XTM's `src/views/xtm/`.
+
+The meter housing, needle and chamber are the XTM's (`src/views/xtm/meter/`), shared by each face.
+
+## Test
+
+<!-- made:test -->
+The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
+
+```sh
+node tools/module-test.mjs PPM.WBSps.ca
+```
+<!-- /made:test -->
 
 ## Files
 
@@ -47,32 +175,6 @@ The AssemblyScript in `assembly/` compiles with the rest of the meter DSP into o
 (`public/meter-dsp.wasm`) in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) (`npm run build:wasm`), where
 this repo is mounted as `PPM.WBSps.ca/`. One function per file. The engine's shared parts (buffers, sample rate,
 calibration, `processBlock`) stay in the XTM's `assembly/core/`.
-
-## Build with it
-
-A tone that stops: the Type II meter falls 24 dB in 2.8 s.
-
-```ts
-import { setPpmType, ppmStep, ppmEnvToDb } from './PPM.WBSps.ca/web/ballistics/ppm';
-
-const fs = 48000, engine: any = { ctx: { sampleRate: fs } };
-setPpmType(engine, 'type2');
-const st: any = { env: 1 };
-const before = ppmEnvToDb(st.env, 0);
-for (let i = 0; i < 2.8 * fs; i++) ppmStep(engine, st, 0); // 2.8 s of silence
-console.log((ppmEnvToDb(st.env, 0) - before).toFixed(1)); // -24.0
-```
-
-Build it with any TypeScript bundler, in the folder that holds this repo and the XTM's `src/`.
-
-## Reuse it
-
-- **The ballistics:** `web/ballistics/` (JavaScript) or `assembly/` (AssemblyScript, one file for each standard).
-- **A face:** each file in `web/faces/` draws one scale as SVG about a pivot; it needs the XTM's `src/views/xtm/`.
-
-The meter housing, needle and chamber are the XTM's (`src/views/xtm/meter/`), shared by each face.
-
-Test procedure and link check: [TEST.md](TEST.md).
 
 ## Licence
 
