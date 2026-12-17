@@ -12,9 +12,9 @@
       "meter": "page",
       "io": { "in": "audio", "out": "none" },
       "guide": [
-        "PUSH input key 1 to 4.",
+        "HOLD input key 1 to open the list.",
+        "PICK a source with speech or music.",
         "PICK a scale at SCALE on the M5216.",
-        "SET speech or music to play.",
         "WATCH the needle jump up and fall slowly."
       ]
     }

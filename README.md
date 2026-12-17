@@ -33,9 +33,9 @@ Hold the case under the needle for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
-1. PUSH input key 1 to 4.
-2. PICK a scale at SCALE on the M5216.
-3. SET speech or music to play.
+1. HOLD input key 1 to open the list.
+2. PICK a source with speech or music.
+3. PICK a scale at SCALE on the M5216.
 4. WATCH the needle jump up and fall slowly.
 <!-- /made:use -->
 
