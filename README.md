@@ -35,8 +35,7 @@ Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
 1. HOLD input key 1 to open the list.
 2. PICK a source with speech or music.
-3. PICK a scale at SCALE on the M5216.
-4. WATCH the needle jump up and fall slowly.
+3. WATCH the black needles jump, then fall slowly.
 <!-- /made:use -->
 
 The steps are in [module.json](module.json). The PPM has no module of its own: it is the dark
