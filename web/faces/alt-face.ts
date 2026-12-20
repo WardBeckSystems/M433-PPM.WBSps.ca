@@ -1,10 +1,11 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The shared renderer of the classic PPM faces (the standards that are not the default, WBS mode). The needle mapping
- * is the same for all (−12 … +12 dB about the alignment tone). Only the engraving is different, and an AltPpmFace table
+ * The shared renderer of the classic PPM (Peak Programme Meter) faces (the standards that are not the default, WBS
+ * (Ward-Beck Systems) mode). The needle mapping is the same for all (−12 … +12 decibels about the alignment tone). Only the engraving is different, and an AltPpmFace table
  * gives it.
  *
- * Why: one renderer, a small table for each face. Used by: faces/index.ts and the XTM's src/views/xtm-view.ts.
+ * Why: one renderer, a small table for each face. Used by: faces/index.ts and the XTM (Ward-Beck XTM console)
+ * src/views/xtm-view.ts.
  */
 import type { PolarFn, ArcFn } from '../../../src/views/xtm/lib/svg';
 import { R } from '../../../src/views/xtm/layout/wbs-layout';
@@ -13,7 +14,7 @@ import { tickLine } from '../../../src/views/xtm/lib/svg';
 
 /** The engraving of one classic face. */
 export interface AltPpmFace {
-  /** The engraved value of the alignment tone (engraved = dB about the tone + offset). */
+  /** The engraved value of the alignment tone (engraved = decibels about the tone + offset). */
   offset: number;
   /** The engraved values of the long ticks with numerals. */
   majors: number[];
@@ -23,31 +24,31 @@ export interface AltPpmFace {
   redFrom: number;
   /** The caption in the face. */
   caption: string;
-  /** Gives the numeral of an engraved value. */
-  fmt: (L: number) => string;
+  /** Formats the numeral of an engraved value (held as `fmt`: the faces are in the launch script). */
+  fmt: (engraved: number) => string;
 }
 
 /** The red of the classic faces. */
 const RED = '#ef4444';
 
-/** Gives the SVG of a classic face: the red band, the ticks, the numerals and the caption. */
-export function renderAltPpmFace(f: AltPpmFace, P: PolarFn, arc: ArcFn, ink: string, isFisam: boolean): string {
-  const q = (d: number) => ppmAngle((d + 12) / 24, isFisam);
+/** Gives the SVG (Scalable Vector Graphics) of a classic face: the red band, the ticks, the numerals and the caption. */
+export function renderAltPpmFace(face: AltPpmFace, polar: PolarFn, arc: ArcFn, ink: string, isFisam: boolean): string {
+  const angleOf = (decibelsAboutTone: number) => ppmAngle((decibelsAboutTone + 12) / 24, isFisam);
   const red = RED;
-  const dOf = (L: number) => L - f.offset;           // The engraved value → dB about the tone.
-  let s = arc(q(dOf(f.redFrom)), q(12), R + 8, 16, red);
-  for (const L of f.minors) {
-    const d = dOf(L); if (d < -12 || d > 12) continue;
-    s += tickLine(P, q(d), R, R + 14, L >= f.redFrom ? red : ink, 4);
+  const aboutTone = (engraved: number) => engraved - face.offset;           // The engraved value → decibels about the tone.
+  let engraving = arc(angleOf(aboutTone(face.redFrom)), angleOf(12), R + 8, 16, red);
+  for (const engraved of face.minors) {
+    const decibels = aboutTone(engraved); if (decibels < -12 || decibels > 12) continue;
+    engraving += tickLine(polar, angleOf(decibels), R, R + 14, engraved >= face.redFrom ? red : ink, 4);
   }
-  for (const L of f.majors) {
-    const d = dOf(L); if (d < -12 || d > 12) continue;
-    const col = L >= f.redFrom ? red : ink;
-    s += tickLine(P, q(d), R, R + 24, col, 4);
-    const [tx, ty] = P(q(d), R + 48);
-    s += `<text x="${tx.toFixed(1)}" y="${(ty + 8).toFixed(1)}" font-size="${f.fmt(L).length > 3 ? 22 : 26}" font-weight="700" text-anchor="middle" fill="${col}">${f.fmt(L)}</text>`;
+  for (const engraved of face.majors) {
+    const decibels = aboutTone(engraved); if (decibels < -12 || decibels > 12) continue;
+    const colour = engraved >= face.redFrom ? red : ink;
+    engraving += tickLine(polar, angleOf(decibels), R, R + 24, colour, 4);
+    const [figureHorizontal, figureVertical] = polar(angleOf(decibels), R + 48);
+    engraving += `<text x="${figureHorizontal.toFixed(1)}" y="${(figureVertical + 8).toFixed(1)}" font-size="${face.fmt(engraved).length > 3 ? 22 : 26}" font-weight="700" text-anchor="middle" fill="${colour}">${face.fmt(engraved)}</text>`;
   }
-  const [cx0, cy0] = P(0, R - 70);
-  s += `<text x="${cx0.toFixed(1)}" y="${cy0.toFixed(1)}" font-size="18" font-weight="800" letter-spacing="2" text-anchor="middle" fill="${ink}" opacity="0.8">${f.caption}</text>`;
-  return s;
+  const [captionHorizontal, captionVertical] = polar(0, R - 70);
+  engraving += `<text x="${captionHorizontal.toFixed(1)}" y="${captionVertical.toFixed(1)}" font-size="18" font-weight="800" letter-spacing="2" text-anchor="middle" fill="${ink}" opacity="0.8">${face.caption}</text>`;
+  return engraving;
 }

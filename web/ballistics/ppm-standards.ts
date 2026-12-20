@@ -1,13 +1,16 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
- * The PPM (quasi-peak) ballistic standards:
- * - 1: DIN 45406 (10 ms attack, 1500 ms release: −20 dB in 1.5 s).
- * - 2: BBC BS 4297 / IEC 60268-10 (10 ms attack, 2800 ms release: −24 dB in 2.8 s); also M433/M434 Scale 2 and 3.
- * - 3: Nordic N9 (5 ms attack, 2000 ms release: −20 dB in 2.0 s).
- * - 4: fast digital quasi-peak (1 ms attack, 1000 ms release: −20 dB in 1.0 s).
+ * The PPM (Peak Programme Meter) (quasi-peak) ballistic standards:
+ * - 1: DIN (Deutsches Institut für Normung) 45406 (10 milliseconds attack, 1500 milliseconds release: −20 decibels in
+ *   1.5 seconds).
+ * - 2: BBC (British Broadcasting Corporation) BS (British Standard) 4297 / IEC (International Electrotechnical
+ *   Commission) 60268-10 (10 milliseconds attack, 2800 milliseconds release: −24 decibels in 2.8 seconds); also
+ *   M433/M434 Scale 2 and 3.
+ * - 3: Nordic N9 (5 milliseconds attack, 2000 milliseconds release: −20 decibels in 2.0 seconds).
+ * - 4: fast digital quasi-peak (1 millisecond attack, 1000 milliseconds release: −20 decibels in 1.0 second).
  *
  * Why: the JavaScript PPM and the selector use the same table as assembly/standards/. Used by: ballistics/ppm.ts and
- * the XTM's src/audio/audio-engine.ts (PpmTypeInput).
+ * the XTM (Ward-Beck XTM console) src/audio/audio-engine.ts (PpmTypeInput).
  */
 
 /** A PPM type as a number or as a preset key. */
@@ -15,13 +18,14 @@ export type PpmTypeInput = 1 | 2 | 3 | 4 | 'type1' | 'type2' | 'scale2' | 'scale
 /** The preset keys of the PPM BALLISTICS selector. */
 export type PpmPresetKey = 'type1' | 'type2' | 'scale2' | 'scale3' | 'nordic' | 'fast_peak';
 
-/** One standard: its type number (for the WASM), its key, and its attack and decay time constants. */
+/** One standard: its type number (for the WASM (WebAssembly)), its key, and its attack and decay time constants. */
 export interface PpmStandard {
+  /** The type number (held as `num`: the table is in the launch script, where a longer property name adds bytes). */
   num: 1 | 2 | 3 | 4;
   key: PpmPresetKey;
-  /** The integration (attack) time constant, in s. */
+  /** The integration (attack) time constant, in seconds. */
   attack: number;
-  /** The exponential release time constant, in s. */
+  /** The exponential release time constant τ (tau), in seconds (held as `tauDecay`, as `num`). */
   tauDecay: number;
 }
 
@@ -43,11 +47,11 @@ export const PPM_STANDARDS: readonly PpmStandard[] = [PPM_TYPE1_DIN, PPM_TYPE2_B
 
 /** Gives the standard of a type number or key, or null when it is not known. */
 export function findPpmStandard(type: PpmTypeInput): PpmStandard | null {
-  for (const std of PPM_STANDARDS) {
-    if (type === std.num || type === std.key) return std;
+  for (const standard of PPM_STANDARDS) {
+    if (type === standard.num || type === standard.key) return standard;
   }
   return null;
 }
 
-/** The reference alignment offset: 0 dB PPM = −18 dBFS. Why: the same as assembly/constants.ts. */
-export const PPM_REF_OFFSET_DB = 18.465;
+/** The reference alignment offset: 0 decibels PPM = −18 dBFS (decibels relative to full scale). Why: the same as assembly/constants.ts. */
+export const PPM_REFERENCE_OFFSET_DECIBELS = 18.465;
