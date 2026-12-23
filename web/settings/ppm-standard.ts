@@ -15,8 +15,11 @@ export function initPpmStandard(appContext: AppContext, controls: DrawerControls
   if (!selectPpmBallistics) return;
 
   selectPpmBallistics.value = audio.ppmBallisticPreset || 'type2';
-  view.ppmStandard = selectPpmBallistics.value;
-  view.isBuilt = false;
+  // only a face drawn with another standard is drawn again (XTM#237: each launch drew the face twice)
+  if (view.ppmStandard !== selectPpmBallistics.value) {
+    view.ppmStandard = selectPpmBallistics.value;
+    view.isBuilt = false;
+  }
   selectPpmBallistics.addEventListener('change', (changeEvent: any) => {
     audio.setPpmType(changeEvent.target.value);
     view.ppmStandard = changeEvent.target.value;   // The PPM face follows the selected standard.
