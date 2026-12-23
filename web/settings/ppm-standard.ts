@@ -5,7 +5,7 @@
  * Why: the face and the ballistics change together. Used by: the XTM (Ward-Beck XTM console) src/app.ts.
  */
 
-import { type AppContext, saveAppConfig } from '../../../src/app/app-context';
+import { type AppContext, saveApplicationConfiguration } from '../../../src/app/app-context';
 import type { DrawerControls } from '../../../src/app/dom-refs';
 
 /** Sets the selector from the stored preset and connects its change. Why: app.ts calls it once at start. */
@@ -24,6 +24,6 @@ export function initPpmStandard(appContext: AppContext, controls: DrawerControls
     audio.setPpmType(changeEvent.target.value);
     view.ppmStandard = changeEvent.target.value;   // The PPM face follows the selected standard.
     view.isBuilt = false;
-    saveAppConfig(appContext);
+    saveApplicationConfiguration(appContext);
   });
 }
