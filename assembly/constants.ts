@@ -3,7 +3,7 @@
  * The display alignment of the PPM (Peak Programme Meter) in the meter DSP (Digital Signal Processing) (broadcast alignment: 0 decibels PPM = −18 dBFS (decibels relative to full
  * scale) reference level).
  *
- * Why: one place for the alignment offset. Used by: ppmEnvToDb.ts.
+ * Why: one place for the alignment offset. Used by: ppmEnvelopeToDecibels.ts.
  */
 
 /** The offset from envelope decibels to PPM decibels, so that the reference level reads 0 decibels PPM. */

@@ -10,6 +10,6 @@ import { PPM_REFERENCE_OFFSET_DECIBELS } from "./constants";
 /** Gives the PPM decibels of an envelope (0 decibels PPM = −18 dBFS reference level), with the peak trim; −120 for silence. Why: the PPM reading. */
 // @ts-ignore: decorator
 @inline
-export function ppmEnvToDb(envelope: f64): f64 {
+export function ppmEnvelopeToDecibels(envelope: f64): f64 {
   return envelope > 1e-6 ? 20.0 * Math.log10(envelope) + PPM_REFERENCE_OFFSET_DECIBELS + peakSensTrim : -120.0;
 }

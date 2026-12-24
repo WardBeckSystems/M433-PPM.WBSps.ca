@@ -5,10 +5,10 @@
  *
  * Why: one file for each face. Used by: faces/index.ts.
  */
-import type { AltPpmFace } from './alt-face';
+import type { AlternatePpmFace } from './alt-face';
 
 /** The engraving table of the fast peak face. */
-export const FAST_PEAK_FACE: AltPpmFace = {
+export const FAST_PEAK_FACE: AlternatePpmFace = {
   offset: -18, majors: [-30, -24, -18, -12, -6], minors: [-27, -21, -15, -9], redFrom: -9,
   caption: 'dBFS', fmt: (engraved) => String(engraved)
 };

@@ -1,7 +1,7 @@
 /*! Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). */
 /**
  * The shared renderer of the classic PPM (Peak Programme Meter) faces (the standards that are not the default, WBS
- * (Ward-Beck Systems) mode). The needle mapping is the same for all (−12 … +12 decibels about the alignment tone). Only the engraving is different, and an AltPpmFace table
+ * (Ward-Beck Systems) mode). The needle mapping is the same for all (−12 … +12 decibels about the alignment tone). Only the engraving is different, and an AlternatePpmFace table
  * gives it.
  *
  * Why: one renderer, a small table for each face. Used by: faces/index.ts and the XTM (Ward-Beck XTM console)
@@ -13,7 +13,7 @@ import { ppmAngle } from '../../../src/views/xtm/lib/scale-math';
 import { tickLine } from '../../../src/views/xtm/lib/svg';
 
 /** The engraving of one classic face. */
-export interface AltPpmFace {
+export interface AlternatePpmFace {
   /** The engraved value of the alignment tone (engraved = decibels about the tone + offset). */
   offset: number;
   /** The engraved values of the long ticks with numerals. */
@@ -32,7 +32,7 @@ export interface AltPpmFace {
 const RED = '#ef4444';
 
 /** Gives the SVG (Scalable Vector Graphics) of a classic face: the red band, the ticks, the numerals and the caption. */
-export function renderAltPpmFace(face: AltPpmFace, polar: PolarFn, arc: ArcFn, ink: string, isFisam: boolean): string {
+export function renderAlternatePpmFace(face: AlternatePpmFace, polar: PolarFn, arc: ArcFn, ink: string, isFisam: boolean): string {
   const angleOf = (decibelsAboutTone: number) => ppmAngle((decibelsAboutTone + 12) / 24, isFisam);
   const red = RED;
   const aboutTone = (engraved: number) => engraved - face.offset;           // The engraved value → decibels about the tone.

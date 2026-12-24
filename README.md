@@ -84,19 +84,19 @@ The PPM uses no Tap API. The XTM's audio engine and meter shell import it (see t
 | `computeDefaultPpmCoefficients(engine, fs)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Sets the PPM coefficients of the selected preset again for calculateCoefficients. |
 | `setPpmType(engine, type)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Sets the PPM ballistics of a standard (see ppm-standards.ts for the four standards) in the JS and in the WASM. |
 | `ppmStep(engine, st, r)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Moves the quasi-peak envelope by one rectified sample: integrate up, decay down. |
-| `ppmEnvToDb(env, trim)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Gives the calibrated PPM dB of an envelope (0 dB PPM = −18 dBFS) plus the SENS trim; −Infinity for silence. |
-| `ppmDbToFrac(ppmDb)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Gives the scale fraction of a PPM dB (−12 … +12 → 0 … 1, with a compressed tail below). |
-| `renderAltPpmFace(f, P, arc, ink, isFisam)` | [web/faces/alt-face.ts](web/faces/alt-face.ts) | Gives the SVG of a classic face: the red band, the ticks, the numerals and the caption. |
+| `ppmEnvelopeToDecibels(env, trim)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Gives the calibrated PPM dB of an envelope (0 dB PPM = −18 dBFS) plus the SENS trim; −Infinity for silence. |
+| `ppmDecibelsToFraction(ppmDb)` | [web/ballistics/ppm.ts](web/ballistics/ppm.ts) | Gives the scale fraction of a PPM dB (−12 … +12 → 0 … 1, with a compressed tail below). |
+| `renderAlternatePpmFace(f, P, arc, ink, isFisam)` | [web/faces/alt-face.ts](web/faces/alt-face.ts) | Gives the SVG of a classic face: the red band, the ticks, the numerals and the caption. |
 | `const DIN_TYPE1_FACE` | [web/faces/din-type1.ts](web/faces/din-type1.ts) | The engraving table of the DIN face. |
 | `const FAST_PEAK_FACE` | [web/faces/fast-peak.ts](web/faces/fast-peak.ts) | The engraving table of the fast peak face. |
-| `altPpmFace(ppmStandard)` | [web/faces/index.ts](web/faces/index.ts) | Gives the classic face table of a standard that is not type2 (Nordic when it is not known). |
+| `alternatePpmFace(ppmStandard)` | [web/faces/index.ts](web/faces/index.ts) | Gives the classic face table of a standard that is not type2 (Nordic when it is not known). |
 | `renderPpmFace(ctx, ppmStandard, isBlackPpm)` | [web/faces/index.ts](web/faces/index.ts) | Gives the full PPM engraving: the base arc, the WBS face of the standard, and the McCurdy PGM face. |
 | `renderMcCurdyPgmFace(ctx)` | [web/faces/mccurdy-pgm.ts](web/faces/mccurdy-pgm.ts) | Gives the SVG of the McCurdy PGM face. |
 | `const NORDIC_FACE` | [web/faces/nordic.ts](web/faces/nordic.ts) | The engraving table of the Nordic face. |
 | `renderWbsScale2Face(ctx, isBlackPpm)` | [web/faces/wbs-type2.ts](web/faces/wbs-type2.ts) | Gives the SVG of Fig. |
 | `renderWbsScale3Face(ctx)` | [web/faces/wbs-type2.ts](web/faces/wbs-type2.ts) | Gives the SVG of Fig. |
 | `renderWbsType2Face(ctx, isBlackPpm)` | [web/faces/wbs-type2.ts](web/faces/wbs-type2.ts) | Gives the SVG of the default WBS PPM face (Scale 2). |
-| `initPpmStandard(ctx, refs)` | [web/settings/ppm-standard.ts](web/settings/ppm-standard.ts) | Sets the selector from the stored preset and connects its change. |
+| `initialisePpmStandard(ctx, refs)` | [web/settings/ppm-standard.ts](web/settings/ppm-standard.ts) | Sets the selector from the stored preset and connects its change. |
 
 </details>
 <!-- /made:hooks -->
@@ -108,14 +108,14 @@ The example [docs/example.ts](docs/example.ts):
 
 ```ts
 // A tone that stops: the Type II meter falls 24 dB in 2.8 s.
-import { setPpmType, ppmStep, ppmEnvToDb } from '../web/ballistics/ppm';
+import { setPpmType, ppmStep, ppmEnvelopeToDecibels } from '../web/ballistics/ppm';
 
 const fs = 48000, engine: any = { ctx: { sampleRate: fs } };
 setPpmType(engine, 'type2');
 const st: any = { env: 1 };
-const before = ppmEnvToDb(st.env, 0);
+const before = ppmEnvelopeToDecibels(st.env, 0);
 for (let i = 0; i < 2.8 * fs; i++) ppmStep(engine, st, 0); // 2.8 s of silence
-console.log((ppmEnvToDb(st.env, 0) - before).toFixed(1)); // -24.0
+console.log((ppmEnvelopeToDecibels(st.env, 0) - before).toFixed(1)); // -24.0
 ```
 
 Build and test:
@@ -135,7 +135,7 @@ Build it with any TypeScript bundler, in the folder that holds this repo and the
 - **As a face**: the XTM mounts this repo as `PPM.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app.ts`):
 
   ```ts
-  import { initPpmStandard } from '../PPM.WBSps.ca/web/settings/ppm-standard';
+  import { initialisePpmStandard } from '../PPM.WBSps.ca/web/settings/ppm-standard';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
@@ -165,8 +165,8 @@ node tools/module-test.mjs PPM.WBSps.ca
 | `assembly/setPpmType.ts` | Sets the type |
 | `assembly/updatePpmDecay.ts` | Calculates the attack and decay coefficients |
 | `assembly/processPpmSample.ts` | One sample of the envelope for the two channels |
-| `assembly/ppmEnvToDb.ts` | Envelope → PPM dB |
-| `assembly/ppmDbToFrac.ts` | PPM dB → needle fraction |
+| `assembly/ppmEnvelopeToDecibels.ts` | Envelope → PPM dB |
+| `assembly/ppmDecibelsToFraction.ts` | PPM dB → needle fraction |
 | `web/ballistics/ppm.ts` | The JavaScript PPM (when the WASM is not loaded) and the standard setting |
 | `web/ballistics/ppm-standards.ts` | The standards table of the JavaScript PPM |
 | `web/faces/index.ts` | The list of the faces: ppmStandard → engraving |

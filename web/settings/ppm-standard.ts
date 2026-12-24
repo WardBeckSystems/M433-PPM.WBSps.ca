@@ -9,7 +9,7 @@ import { type AppContext, saveApplicationConfiguration } from '../../../src/app/
 import type { DrawerControls } from '../../../src/app/dom-refs';
 
 /** Sets the selector from the stored preset and connects its change. Why: app.ts calls it once at start. */
-export function initPpmStandard(appContext: AppContext, controls: DrawerControls): void {
+export function initialisePpmStandard(appContext: AppContext, controls: DrawerControls): void {
   const { audio, view } = appContext;
   const { selectPpmBallistics } = controls;
   if (!selectPpmBallistics) return;

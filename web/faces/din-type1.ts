@@ -5,10 +5,10 @@
  *
  * Why: one file for each face. Used by: faces/index.ts.
  */
-import type { AltPpmFace } from './alt-face';
+import type { AlternatePpmFace } from './alt-face';
 
 /** The engraving table of the DIN face. */
-export const DIN_TYPE1_FACE: AltPpmFace = {
+export const DIN_TYPE1_FACE: AlternatePpmFace = {
   offset: -9, majors: [-20, -15, -10, -5, 0, 3], minors: [-17.5, -12.5, -7.5, -2.5, 1, 2], redFrom: 0,
   caption: 'DIN', fmt: (engraved) => (engraved > 0 ? '+' + engraved : String(engraved))
 };

@@ -8,6 +8,6 @@
 /** Gives the needle fraction of a PPM level in decibels: linear above −12 decibels, a compressed tail below. Why: the needle rests just below the scale start. */
 // @ts-ignore: decorator
 @inline
-export function ppmDbToFrac(decibels: f64): f64 {
+export function ppmDecibelsToFraction(decibels: f64): f64 {
   return decibels >= -12.0 ? (decibels + 12.0) / 24.0 : -0.12 * (1.0 - Math.pow(10.0, (decibels + 12.0) / 20.0));
 }

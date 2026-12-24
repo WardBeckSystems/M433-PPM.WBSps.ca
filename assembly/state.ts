@@ -5,8 +5,7 @@
  * envelope of each channel.
  *
  * Why: the DSP (Digital Signal Processing) state is in globals, separate from the functions. Used by: the other files
- * in assembly/ and the XTM (Ward-Beck XTM console) assembly/core/processBlock.ts (it reads the envelopes, so
- * `ppm_env_L` and `ppm_env_R` keep their names).
+ * in assembly/ and the XTM (Ward-Beck XTM console) assembly/core/processBlock.ts (it reads the envelopes).
  */
 import { PPM_TYPE_TWO } from "./standards/typeII_BBC_BS4297";
 
@@ -16,6 +15,6 @@ export let ppmType: i32 = PPM_TYPE_TWO;
 export let ppmAttackCoefficient: f64 = 0.0;
 /** The decay coefficient for each sample. */
 export let ppmDecayCoefficient: f64 = 0.0;
-/** The envelope of the left and right channels (the names stay: the XTM assembly reads them). */
-export let ppm_env_L: f64 = 0.0;
-export let ppm_env_R: f64 = 0.0;
+/** The envelope of the left and right channels. */
+export let ppmEnvelopeLeft: f64 = 0.0;
+export let ppmEnvelopeRight: f64 = 0.0;

@@ -5,7 +5,7 @@
  *
  * Why: the PPM when the WASM (WebAssembly) is not loaded, and the setting that changes the standard in the JavaScript
  * and in the WASM. Used by: the XTM (Ward-Beck XTM console) src/audio/audio-engine.ts, src/audio/engine/coefficients.ts
- * and js-levels.ts (they import ppmEnvToDb and ppmDbToFrac, so those names stay).
+ * and js-levels.ts.
  */
 
 import type { XtmAudioEngine } from '../../../src/audio/audio-engine';
@@ -24,12 +24,12 @@ import {
  * Unit) change keeps Nordic and fast peak (PPM#1).
  */
 function applyStandard(engine: XtmAudioEngine, standard: PpmStandard, sampleRate: number): void {
-  engine.ppmType = standard.num;
+  engine.ppmType = standard.typeNumber;
   engine.ppmAttack = standard.attack;
   engine.ppmAttCoeff = 1.0 - Math.exp(-1.0 / (standard.attack * sampleRate));
-  engine.ppmDecCoeff = Math.exp(-1.0 / (standard.tauDecay * sampleRate));
+  engine.ppmDecCoeff = Math.exp(-1.0 / (standard.decayTimeConstant * sampleRate));
   if (engine.wasmDsp && engine.wasmDsp.ready) {
-    engine.wasmDsp.setPpmType(standard.num);
+    engine.wasmDsp.setPpmType(standard.typeNumber);
   }
 }
 
@@ -49,19 +49,19 @@ export function setPpmType(engine: XtmAudioEngine, type: PpmTypeInput): void {
 
 /** Moves the quasi-peak envelope by one rectified sample: integrate up, decay down. */
 export function ppmStep(engine: XtmAudioEngine, state: PpmStateChannel, rectified: number): void {
-  if (rectified > state.env) {
-    state.env += (rectified - state.env) * engine.ppmAttCoeff;
+  if (rectified > state.envelope) {
+    state.envelope += (rectified - state.envelope) * engine.ppmAttCoeff;
   } else {
-    state.env *= engine.ppmDecCoeff;
+    state.envelope *= engine.ppmDecCoeff;
   }
 }
 
 /** Gives the calibrated PPM decibels of an envelope (0 decibels PPM = −18 dBFS (decibels relative to full scale)) plus the SENS trim; −Infinity for silence. */
-export function ppmEnvToDb(envelope: number, trim: number): number {
+export function ppmEnvelopeToDecibels(envelope: number, trim: number): number {
   return envelope > 1e-6 ? 20 * Math.log10(envelope) + PPM_REFERENCE_OFFSET_DECIBELS + trim : -Infinity;
 }
 
 /** Gives the scale fraction of a PPM level in decibels (−12 … +12 → 0 … 1, with a compressed tail below). Why: the needle position. */
-export function ppmDbToFrac(ppmDecibels: number): number {
+export function ppmDecibelsToFraction(ppmDecibels: number): number {
   return ppmDecibels >= -12 ? (ppmDecibels + 12) / 24 : -0.12 * (1 - Math.pow(10, (ppmDecibels + 12) / 20));
 }

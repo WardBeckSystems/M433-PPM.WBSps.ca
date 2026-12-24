@@ -4,21 +4,21 @@
  *
  * Why: one function per file in the meter DSP (Digital Signal Processing). Used by: the XTM (Ward-Beck XTM console) assembly/core/processBlock.ts, for each sample.
  */
-import { ppmAttackCoefficient, ppmDecayCoefficient, ppm_env_L, ppm_env_R } from "./state";
+import { ppmAttackCoefficient, ppmDecayCoefficient, ppmEnvelopeLeft, ppmEnvelopeRight } from "./state";
 
 /** Moves the two quasi-peak envelopes by one sample of rectified, calibrated input: integrate up, decay down. Why: the PPM reading. */
 // @ts-ignore: decorator
 @inline
 export function processPpmSample(rectifiedLeft: f64, rectifiedRight: f64): void {
-  if (rectifiedLeft > ppm_env_L) {
-    ppm_env_L += (rectifiedLeft - ppm_env_L) * ppmAttackCoefficient;
+  if (rectifiedLeft > ppmEnvelopeLeft) {
+    ppmEnvelopeLeft += (rectifiedLeft - ppmEnvelopeLeft) * ppmAttackCoefficient;
   } else {
-    ppm_env_L *= ppmDecayCoefficient;
+    ppmEnvelopeLeft *= ppmDecayCoefficient;
   }
 
-  if (rectifiedRight > ppm_env_R) {
-    ppm_env_R += (rectifiedRight - ppm_env_R) * ppmAttackCoefficient;
+  if (rectifiedRight > ppmEnvelopeRight) {
+    ppmEnvelopeRight += (rectifiedRight - ppmEnvelopeRight) * ppmAttackCoefficient;
   } else {
-    ppm_env_R *= ppmDecayCoefficient;
+    ppmEnvelopeRight *= ppmDecayCoefficient;
   }
 }

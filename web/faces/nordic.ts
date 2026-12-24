@@ -5,10 +5,10 @@
  *
  * Why: one file for each face. Used by: faces/index.ts.
  */
-import type { AltPpmFace } from './alt-face';
+import type { AlternatePpmFace } from './alt-face';
 
 /** The engraving table of the Nordic face. */
-export const NORDIC_FACE: AltPpmFace = {
+export const NORDIC_FACE: AlternatePpmFace = {
   offset: 0, majors: [-12, -6, 0, 6, 9, 12], minors: [-9, -3, 3], redFrom: 9,
   caption: 'NORDIC', fmt: (engraved) => (engraved === 0 ? 'TEST' : engraved > 0 ? '+' + engraved : String(engraved))
 };
