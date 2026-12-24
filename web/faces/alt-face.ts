@@ -7,8 +7,8 @@
  * Why: one renderer, a small table for each face. Used by: faces/index.ts and the XTM (Ward-Beck XTM console)
  * src/views/xtm-view.ts.
  */
-import type { PolarFn, ArcFn } from '../../../src/views/xtm/lib/svg';
-import { R } from '../../../src/views/xtm/layout/wbs-layout';
+import type { PolarFunction, ArcFunction } from '../../../src/views/xtm/lib/svg';
+import { SCALE_RADIUS } from '../../../src/views/xtm/layout/wbs-layout';
 import { ppmAngle } from '../../../src/views/xtm/lib/scale-math';
 import { tickLine } from '../../../src/views/xtm/lib/svg';
 
@@ -32,23 +32,23 @@ export interface AlternatePpmFace {
 const RED = '#ef4444';
 
 /** Gives the SVG (Scalable Vector Graphics) of a classic face: the red band, the ticks, the numerals and the caption. */
-export function renderAlternatePpmFace(face: AlternatePpmFace, polar: PolarFn, arc: ArcFn, ink: string, isFisam: boolean): string {
+export function renderAlternatePpmFace(face: AlternatePpmFace, polar: PolarFunction, arc: ArcFunction, ink: string, isFisam: boolean): string {
   const angleOf = (decibelsAboutTone: number) => ppmAngle((decibelsAboutTone + 12) / 24, isFisam);
   const red = RED;
   const aboutTone = (engraved: number) => engraved - face.offset;           // The engraved value → decibels about the tone.
-  let engraving = arc(angleOf(aboutTone(face.redFrom)), angleOf(12), R + 8, 16, red);
+  let engraving = arc(angleOf(aboutTone(face.redFrom)), angleOf(12), SCALE_RADIUS + 8, 16, red);
   for (const engraved of face.minors) {
     const decibels = aboutTone(engraved); if (decibels < -12 || decibels > 12) continue;
-    engraving += tickLine(polar, angleOf(decibels), R, R + 14, engraved >= face.redFrom ? red : ink, 4);
+    engraving += tickLine(polar, angleOf(decibels), SCALE_RADIUS, SCALE_RADIUS + 14, engraved >= face.redFrom ? red : ink, 4);
   }
   for (const engraved of face.majors) {
     const decibels = aboutTone(engraved); if (decibels < -12 || decibels > 12) continue;
     const colour = engraved >= face.redFrom ? red : ink;
-    engraving += tickLine(polar, angleOf(decibels), R, R + 24, colour, 4);
-    const [figureHorizontal, figureVertical] = polar(angleOf(decibels), R + 48);
+    engraving += tickLine(polar, angleOf(decibels), SCALE_RADIUS, SCALE_RADIUS + 24, colour, 4);
+    const [figureHorizontal, figureVertical] = polar(angleOf(decibels), SCALE_RADIUS + 48);
     engraving += `<text x="${figureHorizontal.toFixed(1)}" y="${(figureVertical + 8).toFixed(1)}" font-size="${face.fmt(engraved).length > 3 ? 22 : 26}" font-weight="700" text-anchor="middle" fill="${colour}">${face.fmt(engraved)}</text>`;
   }
-  const [captionHorizontal, captionVertical] = polar(0, R - 70);
+  const [captionHorizontal, captionVertical] = polar(0, SCALE_RADIUS - 70);
   engraving += `<text x="${captionHorizontal.toFixed(1)}" y="${captionVertical.toFixed(1)}" font-size="18" font-weight="800" letter-spacing="2" text-anchor="middle" fill="${ink}" opacity="0.8">${face.caption}</text>`;
   return engraving;
 }

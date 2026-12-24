@@ -12,7 +12,7 @@
  * src/views/xtm/meter/meter-shell.ts,
  * mxl-square.ts and src/views/xtm-view.ts.
  */
-import type { FaceCtx } from '../../../src/views/xtm/faces/face-types';
+import type { FaceContext } from '../../../src/views/xtm/faces/face-types';
 import type { AlternatePpmFace } from './alt-face';
 import { renderAlternatePpmFace } from './alt-face';
 import { DIN_TYPE1_FACE } from './din-type1';
@@ -20,7 +20,7 @@ import { NORDIC_FACE } from './nordic';
 import { FAST_PEAK_FACE } from './fast-peak';
 import { renderWbsScale2Face, renderWbsScale3Face, renderWbsType2Face } from './wbs-type2';
 import { renderMcCurdyProgrammeFace } from './mccurdy-pgm';
-import { R } from '../../../src/views/xtm/layout/wbs-layout';
+import { SCALE_RADIUS } from '../../../src/views/xtm/layout/wbs-layout';
 import { ppmAngle } from '../../../src/views/xtm/lib/scale-math';
 
 export { renderAlternatePpmFace, renderWbsScale2Face, renderWbsScale3Face, renderWbsType2Face };
@@ -39,10 +39,10 @@ export function alternatePpmFace(ppmStandard: string): AlternatePpmFace {
 }
 
 /** Gives the full PPM engraving: the base arc, the WBS (Ward-Beck Systems) face of the standard, and the McCurdy programme face. Why: the CSS (Cascading Style Sheets) skin shows one of them. */
-export function renderPpmFace(faceContext: FaceCtx, ppmStandard: string, isBlackPpm: boolean): string {
-  const { P: polar, arc, ink } = faceContext;
+export function renderPpmFace(faceContext: FaceContext, ppmStandard: string, isBlackPpm: boolean): string {
+  const { polar: polar, arc, ink } = faceContext;
   const isFisam = faceContext.isFisam ?? faceContext.isSifam ?? false;
-  let engraving = arc(ppmAngle(0, isFisam), ppmAngle(1, isFisam), R, 4, ink);
+  let engraving = arc(ppmAngle(0, isFisam), ppmAngle(1, isFisam), SCALE_RADIUS, 4, ink);
   engraving += `<g class="wbs-only">`;
   if (ppmStandard === 'scale3') {
     engraving += renderWbsScale3Face(faceContext);
