@@ -9,7 +9,7 @@ Written by a real run of the tests (tools/proofs.mjs, format 1). Do not edit. A 
 | api | SKIPPED | 2026-12-26T13:32:22Z | f079e12fa3e5 | ec40e7198b | --no-api |
 | checks | PASS | 2026-12-26T13:32:22Z | f079e12fa3e5 | ec40e7198b | 1 ran |
 | golden | PASS | 2026-12-26T13:32:22Z | f079e12fa3e5 | ec40e7198b | 1 view(s) as stored |
-| links | PASS | 2026-12-26T13:32:22Z | f079e12fa3e5 | ec40e7198b | 3 pages, 30 links, external skipped |
+| links | PASS | 2026-12-26T13:53:14Z | f079e12fa3e5 | 57c56add23 | 4 pages, 30 links, external skipped |
 | rust | SKIPPED | 2026-12-26T13:32:22Z | f079e12fa3e5 | ec40e7198b | --no-rust |
 
 Tool versions of the last run: {"node":"24.11","chrome":"159","vite":"8.3.8"}
