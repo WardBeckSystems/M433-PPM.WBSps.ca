@@ -1,0 +1,127 @@
+{
+ "format": 1,
+ "units": {
+  "api": {
+   "format": 1,
+   "unit": "api",
+   "status": "skipped",
+   "why": "--no-api",
+   "date": "2026-12-26T13:32:22Z",
+   "fingerprint": "f079e12fa3e581c21b6e33548840c4a38708cbdc7dc9496c6d7bbf4847fa474d",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "350823601b1395f47eabe06839b77d9c088c6cda",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "6c0a93ad28ab"
+  },
+  "checks": {
+   "format": 1,
+   "unit": "checks",
+   "status": "pass",
+   "why": "1 ran",
+   "date": "2026-12-26T13:32:22Z",
+   "fingerprint": "f079e12fa3e581c21b6e33548840c4a38708cbdc7dc9496c6d7bbf4847fa474d",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "350823601b1395f47eabe06839b77d9c088c6cda",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "6c0a93ad28ab"
+  },
+  "golden": {
+   "format": 1,
+   "unit": "golden",
+   "status": "pass",
+   "why": "1 view(s) as stored",
+   "date": "2026-12-26T13:32:22Z",
+   "fingerprint": "f079e12fa3e581c21b6e33548840c4a38708cbdc7dc9496c6d7bbf4847fa474d",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "350823601b1395f47eabe06839b77d9c088c6cda",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "6c0a93ad28ab"
+  },
+  "links": {
+   "format": 1,
+   "unit": "links",
+   "status": "pass",
+   "why": "3 pages, 30 links, external skipped",
+   "date": "2026-12-26T13:32:22Z",
+   "fingerprint": "f079e12fa3e581c21b6e33548840c4a38708cbdc7dc9496c6d7bbf4847fa474d",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "350823601b1395f47eabe06839b77d9c088c6cda",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "6c0a93ad28ab"
+  },
+  "rust": {
+   "format": 1,
+   "unit": "rust",
+   "status": "skipped",
+   "why": "--no-rust",
+   "date": "2026-12-26T13:32:22Z",
+   "fingerprint": "f079e12fa3e581c21b6e33548840c4a38708cbdc7dc9496c6d7bbf4847fa474d",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "350823601b1395f47eabe06839b77d9c088c6cda",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "6c0a93ad28ab"
+  }
+ },
+ "sets": {
+  "6c0a93ad28ab": [
+   "PPM.WBSps.ca/.github/workflows/links.yml",
+   "PPM.WBSps.ca/LICENSE",
+   "PPM.WBSps.ca/NOTICE",
+   "PPM.WBSps.ca/README.md",
+   "PPM.WBSps.ca/TEST.md",
+   "PPM.WBSps.ca/assembly/constants.ts",
+   "PPM.WBSps.ca/assembly/ppmDecibelsToFraction.ts",
+   "PPM.WBSps.ca/assembly/ppmEnvelopeToDecibels.ts",
+   "PPM.WBSps.ca/assembly/processPpmSample.ts",
+   "PPM.WBSps.ca/assembly/setPpmType.ts",
+   "PPM.WBSps.ca/assembly/standards/fastDigitalQP.ts",
+   "PPM.WBSps.ca/assembly/standards/nordicN9.ts",
+   "PPM.WBSps.ca/assembly/standards/typeII_BBC_BS4297.ts",
+   "PPM.WBSps.ca/assembly/standards/typeI_DIN45406.ts",
+   "PPM.WBSps.ca/assembly/state.ts",
+   "PPM.WBSps.ca/assembly/updatePpmDecay.ts",
+   "PPM.WBSps.ca/docs/bucket.png",
+   "PPM.WBSps.ca/docs/example.ts",
+   "PPM.WBSps.ca/docs/front.png",
+   "PPM.WBSps.ca/docs/pcb.png",
+   "PPM.WBSps.ca/midi/README.md",
+   "PPM.WBSps.ca/midi/profile.json",
+   "PPM.WBSps.ca/module-interface.json",
+   "PPM.WBSps.ca/module.json",
+   "PPM.WBSps.ca/test/check-ppm-recalc.mjs",
+   "PPM.WBSps.ca/test/golden/loudness.json",
+   "PPM.WBSps.ca/test/module-test.json",
+   "PPM.WBSps.ca/test/run.mjs",
+   "PPM.WBSps.ca/web/ballistics/ppm-standards.ts",
+   "PPM.WBSps.ca/web/ballistics/ppm.ts",
+   "PPM.WBSps.ca/web/faces/alt-face.ts",
+   "PPM.WBSps.ca/web/faces/din-type1.ts",
+   "PPM.WBSps.ca/web/faces/fast-peak.ts",
+   "PPM.WBSps.ca/web/faces/index.ts",
+   "PPM.WBSps.ca/web/faces/mccurdy-pgm.ts",
+   "PPM.WBSps.ca/web/faces/nordic.ts",
+   "PPM.WBSps.ca/web/faces/wbs-type2.ts",
+   "PPM.WBSps.ca/web/settings/ppm-standard.ts"
+  ]
+ }
+}
