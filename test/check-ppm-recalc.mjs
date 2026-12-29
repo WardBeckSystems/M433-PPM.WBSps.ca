@@ -6,7 +6,7 @@
  * (Volume Unit) style or VU ballistics change put Nordic and fast peak back to Type II. This check selects each preset,
  * computes the coefficients again at a new sample rate, and checks the attack, the release and the type sent to the
  * WASM (WebAssembly).
- * Run: node PPM.WBSps.ca/test/check-ppm-recalc.mjs (from the XTM (Ward-Beck XTM console); module-test.mjs runs it).
+ * Run: node SUB MODULE - PPM.WBSps.ca/test/check-ppm-recalc.mjs (from the XTM (Ward-Beck XTM console); module-test.mjs runs it).
  */
 import { build } from 'rolldown';
 import { dirname, join } from 'node:path';
