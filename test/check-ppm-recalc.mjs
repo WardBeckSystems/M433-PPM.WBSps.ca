@@ -28,7 +28,7 @@ const want = {
 const bad = [];
 for (const [key, [attack, fall20, typeNumber]] of Object.entries(want)) {
   const sent = [];
-  const engine = { ctx: { sampleRate: 48000 }, wasmDsp: { ready: true, setPpmType: (type) => sent.push(type) } };
+  const engine = { audioContext: { sampleRate: 48000 }, wasmDsp: { ready: true, setPpmType: (type) => sent.push(type) } };
   ballistics.setPpmType(engine, key);
   const sampleRate = 44100;
   ballistics.computeDefaultPpmCoefficients(engine, sampleRate);
@@ -37,8 +37,8 @@ for (const [key, [attack, fall20, typeNumber]] of Object.entries(want)) {
   if (engine.ppmBallisticPreset !== key) bad.push(`${key}: preset is ${engine.ppmBallisticPreset}`);
   if (engine.ppmType !== typeNumber) bad.push(`${key}: ppmType ${engine.ppmType}, not ${typeNumber}`);
   if (engine.ppmAttack !== attack) bad.push(`${key}: attack ${engine.ppmAttack}, not ${attack}`);
-  if (!near(engine.ppmAttCoeff, 1 - Math.exp(-1 / (attack * sampleRate)))) bad.push(`${key}: attack coefficient`);
-  if (!near(engine.ppmDecCoeff, Math.exp(-1 / (timeConstant * sampleRate)))) bad.push(`${key}: release coefficient`);
+  if (!near(engine.ppmAttackCoefficient, 1 - Math.exp(-1 / (attack * sampleRate)))) bad.push(`${key}: attack coefficient`);
+  if (!near(engine.ppmDecayCoefficient, Math.exp(-1 / (timeConstant * sampleRate)))) bad.push(`${key}: release coefficient`);
   if (sent.at(-1) !== typeNumber) bad.push(`${key}: WASM type ${sent.at(-1)}, not ${typeNumber}`);
 }
 if (bad.length) { console.error(`FAILED: ${bad.join('; ')}`); process.exit(1); }

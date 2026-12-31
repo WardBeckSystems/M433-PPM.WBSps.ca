@@ -26,8 +26,8 @@ import {
 function applyStandard(engine: XtmAudioEngine, standard: PpmStandard, sampleRate: number): void {
   engine.ppmType = standard.typeNumber;
   engine.ppmAttack = standard.attack;
-  engine.ppmAttCoeff = 1.0 - Math.exp(-1.0 / (standard.attack * sampleRate));
-  engine.ppmDecCoeff = Math.exp(-1.0 / (standard.decayTimeConstant * sampleRate));
+  engine.ppmAttackCoefficient = 1.0 - Math.exp(-1.0 / (standard.attack * sampleRate));
+  engine.ppmDecayCoefficient = Math.exp(-1.0 / (standard.decayTimeConstant * sampleRate));
   if (engine.wasmDsp && engine.wasmDsp.ready) {
     engine.wasmDsp.setPpmType(standard.typeNumber);
   }
@@ -43,16 +43,16 @@ export function computeDefaultPpmCoefficients(engine: XtmAudioEngine, sampleRate
 export function setPpmType(engine: XtmAudioEngine, type: PpmTypeInput): void {
   const standard = findPpmStandard(type) ?? PPM_TYPE2_BBC;
   engine.ppmBallisticPreset = standard.key;
-  const sampleRate = engine.ctx ? engine.ctx.sampleRate : 48000;
+  const sampleRate = engine.audioContext ? engine.audioContext.sampleRate : 48000;
   applyStandard(engine, standard, sampleRate);
 }
 
 /** Moves the quasi-peak envelope by one rectified sample: integrate up, decay down. */
 export function ppmStep(engine: XtmAudioEngine, state: PpmStateChannel, rectified: number): void {
   if (rectified > state.envelope) {
-    state.envelope += (rectified - state.envelope) * engine.ppmAttCoeff;
+    state.envelope += (rectified - state.envelope) * engine.ppmAttackCoefficient;
   } else {
-    state.envelope *= engine.ppmDecCoeff;
+    state.envelope *= engine.ppmDecayCoefficient;
   }
 }
 

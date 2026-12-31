@@ -115,7 +115,7 @@ The example [docs/example.ts](docs/example.ts):
 // A tone that stops: the Type II meter falls 24 decibels in 2.8 seconds.
 import { setPpmType, ppmStep, ppmEnvelopeToDecibels } from '../web/ballistics/ppm';
 
-const sampleRate = 48000, engine: any = { ctx: { sampleRate } };
+const sampleRate = 48000, engine: any = { audioContext: { sampleRate } };
 setPpmType(engine, 'type2');
 const state: any = { env: 1 };
 const before = ppmEnvelopeToDecibels(state.env, 0);
