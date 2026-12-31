@@ -13,6 +13,64 @@ This repository holds the quasi-peak ballistics: the attack, the decay and the c
 each standard in `assembly/standards/`: Type I (DIN 45406), Type II (BBC, BS 4297), Nordic N9 and a fast digital
 quasi-peak.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M433 Peak Program Meter
+
+#### What it is for
+
+The M433 shows the peaks of the sound. Use it to keep short, loud sounds below the level that a transmitter or a recorder can take.
+
+#### How it works
+
+There are two dials above the buckets, one for each channel. The needle rises in 10 ms and falls slowly, 24 dB in 2.8 s, so your eye can read each peak. 0 dB on the scale is −18 dBFS. The dials read the selected input after the DR knob. The M405 beside it shows the average of the same sound.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Channel A dial** | Above the buckets, on the top part of the console. Shows the peaks of the left channel from −20 to +4 dB. |
+| 2 | **Channel B dial** | Above the buckets, on the top part of the console. Shows the peaks of the right channel on the same scale. |
+| 3 | **DR** | On the console, near the dials. Changes the sensitivity of the dials, not the sound. A click with Ctrl sets it to 0. |
+| 4 | **SCALE** | In SETTINGS, METERS, PPM. Selects the standard, which sets the scale and how fast the needle moves. It starts at Type II. Type I falls 20 dB in 1.5 s, Nordic in 2 s, and the fast type in 1 s. |
+| 5 | **PEAK TRIM** | In SETTINGS, METERS, PPM. Moves the reading by −6, −3, 0 or +3 dB. It starts at 0. |
+| 6 | **LAMP, DIAL, NEEDLE and COLOUR** | In SETTINGS, METERS, PPM. Select the light, the face and the needle of the dial. |
+
+#### How to set the peaks of a programme
+
+1. Hold the key of INPUT 1 to open the list of inputs.
+2. Pick the source that you want to see.
+3. Make sure that DR is 0.
+4. Play the loudest part of the programme.
+5. Turn the gain until the needle stays below the limit of your station.
+
+**Result:** Also the loudest part stays below your limit.
+
+#### How to see how much peak a sound has
+
+1. Select the source as the input.
+2. Read the highest place of the M433 needle.
+3. Read the M405 needle at the same time.
+4. Compare the two readings.
+
+**Result:** A large difference shows short, sharp peaks. A small difference shows dense sound.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The needle does not move. | No input is selected, or the source is silent. | Hold the key of INPUT 1 and pick a source that plays. |
+| The reading is a fixed step away from another meter. | PEAK TRIM or DR is not 0, or the other meter has a different reference. | Set PEAK TRIM and DR to 0. Here, 0 dB is −18 dBFS. |
+| The needle falls too slowly to follow the music. | The standard fall is slow, so that you can read the peaks. | Select a faster type at SCALE in SETTINGS. |
+
+#### Good to know
+
+- Hold the case below the needle to open the circuit board of the meter.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

@@ -1,0 +1,91 @@
+{
+  "modules": [
+    {
+      "model": "M433",
+      "name": "Peak Program Meter",
+      "purpose": "The M433 shows the peaks of the sound. Use it to keep short, loud sounds below the level that a transmitter or a recorder can take.",
+      "works": "There are two dials above the buckets, one for each channel. The needle rises in 10 ms and falls slowly, 24 dB in 2.8 s, so your eye can read each peak. 0 dB on the scale is −18 dBFS. The dials read the selected input after the DR knob. The M405 beside it shows the average of the same sound.",
+      "controls": [
+        {
+          "name": "Channel A dial",
+          "where": "Above the buckets, on the top part of the console",
+          "does": "Shows the peaks of the left channel from −20 to +4 dB.",
+          "match": [
+            "#xtm_meter_group_1"
+          ]
+        },
+        {
+          "name": "Channel B dial",
+          "where": "Above the buckets, on the top part of the console",
+          "does": "Shows the peaks of the right channel on the same scale.",
+          "match": [
+            "#xtm_meter_group_3"
+          ]
+        },
+        {
+          "name": "DR",
+          "where": "On the console, near the dials",
+          "does": "Changes the sensitivity of the dials, not the sound. A click with Ctrl sets it to 0."
+        },
+        {
+          "name": "SCALE",
+          "where": "In SETTINGS, METERS, PPM",
+          "does": "Selects the standard, which sets the scale and how fast the needle moves. It starts at Type II. Type I falls 20 dB in 1.5 s, Nordic in 2 s, and the fast type in 1 s."
+        },
+        {
+          "name": "PEAK TRIM",
+          "where": "In SETTINGS, METERS, PPM",
+          "does": "Moves the reading by −6, −3, 0 or +3 dB. It starts at 0."
+        },
+        {
+          "name": "LAMP, DIAL, NEEDLE and COLOUR",
+          "where": "In SETTINGS, METERS, PPM",
+          "does": "Select the light, the face and the needle of the dial."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "set the peaks of a programme",
+          "steps": [
+            "Hold the key of INPUT 1 to open the list of inputs.",
+            "Pick the source that you want to see.",
+            "Make sure that DR is 0.",
+            "Play the loudest part of the programme.",
+            "Turn the gain until the needle stays below the limit of your station."
+          ],
+          "result": "Also the loudest part stays below your limit."
+        },
+        {
+          "title": "see how much peak a sound has",
+          "steps": [
+            "Select the source as the input.",
+            "Read the highest place of the M433 needle.",
+            "Read the M405 needle at the same time.",
+            "Compare the two readings."
+          ],
+          "result": "A large difference shows short, sharp peaks. A small difference shows dense sound."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The needle does not move.",
+          "cause": "No input is selected, or the source is silent.",
+          "remedy": "Hold the key of INPUT 1 and pick a source that plays."
+        },
+        {
+          "sign": "The reading is a fixed step away from another meter.",
+          "cause": "PEAK TRIM or DR is not 0, or the other meter has a different reference.",
+          "remedy": "Set PEAK TRIM and DR to 0. Here, 0 dB is −18 dBFS."
+        },
+        {
+          "sign": "The needle falls too slowly to follow the music.",
+          "cause": "The standard fall is slow, so that you can read the peaks.",
+          "remedy": "Select a faster type at SCALE in SETTINGS."
+        }
+      ],
+      "notes": [
+        "Hold the case below the needle to open the circuit board of the meter."
+      ]
+    }
+  ]
+}
