@@ -96,9 +96,7 @@ Hold the case under the needle for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#loudness](https://xtm.wbsps.ca/#loudness).
 
-1. HOLD input key 1 to open the list.
-2. PICK a source with speech or music.
-3. WATCH the black needles jump, then fall slowly.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 The steps are in [module.json](module.json). The PPM has no module of its own: it is the dark
